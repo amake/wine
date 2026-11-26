@@ -6,7 +6,8 @@ ENV WINE_MONO_VERSION 4.9.4
 USER root
 
 # Install some tools required for creating the image
-RUN apt-get update \
+RUN sed -i 's#deb.debian.org/debian-security#archive.debian.org/debian-security#; s#deb.debian.org/debian#archive.debian.org/debian#' /etc/apt/sources.list \
+    && apt-get update \
     && apt-get install -y --no-install-recommends \
         curl \
         unzip \
